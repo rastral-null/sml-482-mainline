@@ -1,0 +1,21 @@
+# Generated mainline-bring-up fragment (merge into arch/<arch>/configs/<board>_defconfig)
+# Source: UART boot log, 2026-11-10T13:05:01.315Z
+
+# SoC family
+CONFIG_BMIPS_GENERIC=y
+
+# Console on the debug UART
+CONFIG_SERIAL_8250=y
+CONFIG_SERIAL_8250_CONSOLE=y
+
+# Subsystems the stock kernel drove and bring-up usually keeps
+# eMMC/SD controller
+CONFIG_MMC=y
+# NAND/MTD storage
+CONFIG_MTD=y
+# USB host
+CONFIG_USB=y
+# networking
+CONFIG_NET=y
+
+# TODO: CONFIG_CMDLINE / CONFIG_CMDLINE_FORCE only for a fixed bootloader

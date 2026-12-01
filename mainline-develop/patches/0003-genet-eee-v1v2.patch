@@ -1,0 +1,13 @@
+--- /tmp/opencode/linux-7.3.7/drivers/net/ethernet/broadcom/genet/bcmmii.c	2026-11-30 18:56:47.000000000 +0700
++++ linux-7.3.1/drivers/net/ethernet/broadcom/genet/bcmmii.c	2026-11-01 23:02:38.513002854 +0700
+@@ -108,7 +108,9 @@
+ 		bcmgenet_ext_writel(priv, reg, EXT_RGMII_OOB_CTRL);
+ 	}
+ 
+-	bcmgenet_eee_enable_set(dev, phydev->enable_tx_lpi);
++	/* EEE registers are not implemented on GENET v1/v2 */
++	if (priv->version >= GENET_V3)
++		bcmgenet_eee_enable_set(dev, phydev->enable_tx_lpi);
+ 
+ 	phy_print_status(phydev);
+ }

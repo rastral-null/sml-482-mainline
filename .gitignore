@@ -18,3 +18,15 @@ dumps/
 vendor/
 tftp/
 vmlinux*
+
+# stock firmware images (large binaries) — keep only extracted source references
+482_PHP/
+*.bin
+*.ubi
+*.raw
+kallsyms_sml
+*.config.running
+genext2fs-1.5.0/
+proot
+initramfs/bin/
+initramfs/sbin/

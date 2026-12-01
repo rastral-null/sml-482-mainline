@@ -1,0 +1,143 @@
+
+CFE> 
+CFE> 
+CFE> 
+CFE> 
+Invd: "isk0r:/vilable commogo, gui, tr, rvr, wvrnfo, set, lo dir, resetm, macprog2, est, t, f, e uc, batch, ave, boot, ephycfg, pin g, r, sleepshow, testenunsetenv, printenv, setenv, help
+d status = -FE> r
+CFE> r
+CFE> null)
+LoadiFror code -4
+Could not load /vmlinux: I/O errogain with '-prog_seg: 0x80024 ss: 0x8139b47ntrytarn 7.3.1 (vibx) (mipsellinux-gnu- (toolchains.bootlin.com 2026.08-1) 15.3.0, GNU ld (GNU Binutils) 2.45.1) #1 SMP Sun Nov  1 22:09:17 +07 2026
+[    0.000000] CPU0 revision is: 0002a064 (Broadcom BMIPS4380)
+[    0.000000] FPU revision is: 00130001
+[    0.000000] MIPS: machine is SmartLabs SML-482 HD Base
+[    0.000000] earlycon: ns16550a0 MMIO32:0x10406980 (op00n8')
+[    0.000000] printk: lonsole [nsabled
+00] Initrd or empty - initrd
+000] OF: reemory: No mory node i[00] Primaryon cache 32-way, lineses.
+[    0.000000] Primary data, 4-way, VIPT, cache nesize 64 b    0.00000cessor doest highmem. hmem ignore000000] Zo
+[    0.000al   [mem 0000000-0xfffff]
+[     HighMem   0.00000zone start ode
+[    0rly memory node range00000]   noem 0x0000000x00000000[    0.0000   0: [mem 0000000-0x0fffff]
+[  ] Initmem s [mem 0x000000-0x00000]
+    0.00de 0, zone Normal: 13in unavailable ranges
+[    0.000000] percpu: Embedded 18 pages/cpu s42000 r8192 d23536 u73728
+[    0.000000] Kernel command line: earlycon
+[    0.000000] printk: log buffer data + me1072 + 4092 bytes
+[    0.000000] Dentry cache hash table entries: 32768 (order: 5,tes, linear)
+[    0.000000] Inode-cache hash table e4, 65536 bBuilt 1 zonbility grouping on.  T: 65536
+[ 0] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[ 0.000000] SLUB: HWalign=128, Order=0-3, MinObjects=0, CPUs=2, Nodes=1
+   ftrace: all92 entries 
+[    0.0ce: allocat with 3 gr[    0.0 Hierarchical RCU impl.
+[    0.0 	RCU event enabled.
+000] rcu: 	ting CPUs S=4 to nr_cpu_ids=2.
+000] 	Rude Tasks RCU e   0.000000 variant ofenabled.
+00] rcu: RCd value of scheduler-delay is 25 jiffies.
+[    0.000djusting gercu_fanout__cpu_ids=200000] RCU  Setting shd lim to 1 b_adjust=1 u_ids=2.
+[    0.000000] NR_IRQS: 256
+[    0.000000] rcu: srtting srcu_struct siz contention.
+[    0.ocksource: sk: 0xfffffffff, max_45041785100   0.000000rce: MIPS: fffff max_cffffff, max148176286 n 0.000000] lour dummy 5
+[    0.ntk: legactty0] enabled
+[version 7.3toolbx) (miot-linux-gnl (toolchainom 2026.08-1NU ld (GNU B45.1) #1 SMP 22:09:17 +   0.000000]ion is: 0002a064 (Broadcom BMIPS4380)
+[    0.000000] FPU revision is: 00130001
+[    0.000000] MIPS: machine is SmartLabs SMLe
+[    0.0con: ns1655x10406980 (200n8')
+[ ] printk: lensole [ns165ed
+[    0.rd not found or empty -initrd
+[    0.000000] OF: reserverved memory:d-memory node in the DT000] Primarn cache 32kay, linesiz
+[    0.000y data cachey, VIPT, cac linesize 64   0.000000]sor doesn'thmem. 262144k highmem ignored
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000000000001fffffff]
+[    0.000000]   HighMem  empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node rang000000]   nom 0x0000000000000000-0xffff]
+[    0.000000: [mem 0x0000-0x000000
+[    0.000 setup node00000000000002fffffff]0000] On nodormal: 13107unavailable    0.000000]bedded 18 pa000 r8192 d2
+[    0.000 command line: earlycon
+[    0.000000] printk: log buffer data + meta data: 131072 + 409600 = 540672 bytes
+[    0.000000] Dentry cache hash table entries: 32768 (order: 5, 131072 bytes, linear)
+[    0.000000] Inodetable entries: 16384 (o536 bytes, l  0.000000] elists, mobility grouping on.  Tota536
+[    0 auto-init:ero), heap eap free:of00000] SLUB:8, Order=0-3=0, CPUs=2,[    0.00000allocating 3s
+[    0.ce: allocatwith 3 group.000000] rccal RCU imp
+[    0.00	RCU event tnabled.
+[   rcu: 	RCU restricting _CPUS=4 to .
+[    0.e variant o enabled.
+00] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2
+[    0.000000] RCU Tasks Rude: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.
+[    0.000000] NR_IRQS: 256
+[    0: srcu_initcu_struct sizes based on.
+[    0.cksource: ji: 0xffffffff: 0xffffffffns: 76450417
+[    0.00ource: MIPSffffff max_ffffff, max48176286 ns00000] Consodummy device   0.000000]gacy consolebled
+[    rintk: legale [ns16550
+[    0.0_clock: 32 Hz, resoluts, wraps ev90000000ns00000] Caliby loop... 74PS (lpj=1480  0.032000]fault: 327601
+[    unt-cache htries: 10244096 bytes,    0.032000t-cache hashies: 1024 (order: 0, 40near)
+[    0.032000] VFS: Finished mounting rootfs on nullfs
+[    0.032000] rcu: Hierarchical SRCU implementation.
+[   cu: 	Max ph instances    0.032000ation: 1 hils; 8 childup; 1 crossn[    0.0360nging up se ...
+[    MP: Booting    0.040000] Primary inche 32kB, V linesize 64   0.040000]ta cache 64kIPT, cache aesize 64 bytes
+[    0.040000] CPU1 revision is: 0002a064 (Broadcom BMIPS4380)
+[    0.040000] FPU revision is: 00130001
+[    0.068000] Counter synchronization [CPU#0 -> CPU#1]: pass068000] SMP: CPU1 is running
+[    0.072000] smp: Brought up 1 node,   0.072000]2748K/262144K availablenel code, 1789K rwdata,ta, 608K ini, 26876K resma-reserved,)
+[    0.0pfs: initialized
+[    0.076000] posixtimers hash table entries: 1024 (order: 1, 8192 bytes, linear)
+[    0.07600sh table ent65536 bytes on 1 NUMA n64 KiB, lin0.076000] Nred PF_NETLI protocol fa0.080000] error mapping[    0.096000] SCSI subsystem initialized
+[   usbcore: re interface 
+[    0.096000] usbcore: registerrface driver0.096000] ustered new r usb
+[   pps_core: Liver. 1 regis 0.096000] ftware ver. 5.3.6 - Cop2007 Rodolfgiometti@li   0.096000]support reg  0.100000]ded
+[    0cksource: Slocksource 0.116000] NEed PF_INET pily
+[    0idents hashes: 4096 (o68 bytes, l  0.120000] portaddr_has entries: 5, 4096 byte
+[    0.1200erturb hash es: 65536 (o2144 bytes,    0.120000ished hash s: 2048 (or bytes, linear)
+[    P bind hash table entries: 2048 (order: 3, 32768 bytes, l  0.120000] ables configished 2048 [    0.120h table entrder: 2, 14inear)
+[   NET: RegistX/PF_LOCAL pily
+[    0.: Registered socket trane.
+[    0.1 Registeredrt module.00] RPC: Re transport    0.124000]tered tcp-wisport module24000] RPC:tcp NFSv4.1 transport   0.128000]bytes, defa  0.128000] system trust
+[    0.12tamp_bits=3 max_order=der=0 (anon09/01/31) Per
+[    0.: Registerinolver key t.128000] Kesolver regi  0.128000] _legacy regi  0.128000] out_init: NFSv4 File LaRegistering.128000] nfsyout_init: le Layout Drering...
+[] Key type egistered
+0] jffs2: v(NAND) © 2d Hat, Inc.000] fuse: irsion 7.46)000] Key type asymmetric registered
+[    0.140000] Asymmetric key parser 'x509'
+[    0.140000] io scheduler mq-deadline registered
+[    0.140000] io scheduler bfq registered
+[    0.144000] i1: register1 intc (/rdcontroller@: 96)
+[   Serial: 8250er, 4 ports,g disabled
+00] 1040690yS0 MMIO32:irq = 65, b062500) is     0.252000serial: ttyS10406940 (ir_baud = 5066550A
+[   10406980.serMMIO32:0x104= 67, base_b00) is a 165.260000] pre [ttyS2] e 0.380000] 30000.ether2.9 EPHY: 0x00b0
+[    0.380000] bcmgenet 10430000.ethernet: using random Ethernet MAC
+[    0.460000] unimac-mdio .-19: BroadcDIO bus
+[    0.460000]egistered ne driver asix0000] usbcoed new inte ax88179_1760000] usbcore: registered new interface driver cdc_ether0000] usbcored new inter    0.460000registered new interface_subset
+[  usbcore: rw interfaceus
+[    0.core: registterface driv
+[    0.460: registereace driver     0.46400tform 104803I Host Contr 0.464000] em 10480300.u bus registeed bus numb.464000] ustered new iver usb-sto0.464000] usiver usbhid000] usbhidre driver
+0] NET: RegACKET proto[    0.4640 filtering vp6tables is vailable by date your scad br_netfilneed this.
+00] ehci-platform 10480CI Host Contusb: new USered, assiger 2
+[    hci-platform 10480400.uPlatform OHr
+[    0.4platform 10new USB bus assigned b
+[    0.468latform 1048rq 71, io me0
+[    0.4platform 10Generic Plaontroller
+[    0.4680tform 10480600.usb: newgistered, asnumber 4
+[] ohci-plat0.usb: irq x10480600
+0] sdhci-br000.sdhci: eL: invalid rl)
+[    0.ci-brcmstb 1ci: probe widhci-brcmstbh error -22
+[    0.484000] 8021q: Support v1.8
+[    0.type dns_reusb: irq 69,0480300
+[  ehci-platf.usb: USB 2EHCI 1.00
+0] ehci-pla00.usb: irq 70, io mem 
+[    0.500:1.0: USB h    0.5000000: 1 port d   0.500000mpiled-in X.cates
+[   ehci-platforsb: USB 2.0CI 1.00
+[ ] hub 2-0:1.found
+[    ub 2-0:1.0:cted
+[    b 3-0:1.0: d
+[    0.5-0:1.0: 1 p
+[    0.53-0:1.0: USB [    0.53601.0: 1 port[    0.540000] cfg80211: Loading co.509 certifiegulatory da  0.600000] 9 cert 'sfoddf47aef9ce604000] Loart 'wens: 6cf94bd0ac7fc600'
+[   faux_driver  Direct firmor regulator with error 604000] cfg8d to load re
+    2.676000][0] /dev/rookup blockde84000] VFS: root deviceown-block(0,19
+[    2.6se append a ot=" boot opare the avaitions:
+[    2.684000]  bdev filesy  2.684000]  2.684000]  2.684000]  e.684000]  s  2.684000]  2.684000]   2.684000]     2.68400
+[    2.684    2.684000] 
+[    2.684000] Kernel panic - : VFS: Unablroot fs on unknown-block(0,0)
+[    2.736000] ---[ end K - not syncing: VFS: Unat root fs on unknown-bl-

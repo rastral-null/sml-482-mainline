@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * SmartLabs SML-482 HD Base — mainline bring-up stub
+ */
+
+/dts-v1/;
+
+#include "<soc>.dtsi"   // TODO: pick the exact SoC dtsi from the tree
+
+/ {
+	model = "SmartLabs SML-482 HD Base";
+	compatible = "brcm,smartlabs-sml-482-hd-base";
+
+	aliases {
+		serial0 = &uart0;   // TODO: the UART that carries the console
+	};
+
+	chosen {
+		stdout-path = "serial0:115200n8";
+		// TODO: bootargs only if the bootloader does not pass them
+	};
+
+	memory@0 {
+		device_type = "memory";
+		/* ≈ 512.00 MiB (zone ranges, 262144k highmem) detected; set the real base in the first cell */
+		reg = <0x0 0x0>;   // TODO: <base size>
+	};
+};
+
+&uart0 {
+	status = "okay";
+	// TODO: pinctrl-0 = <&uart0_pins>;  (name depends on the SoC dtsi)
+};
+
+/* TODO before v1: regulators/PMIC, storage nodes, ethernet PHY, GPIO keys/LEDs,
+ * thermal zones. Copy them from the closest sibling board with the same PMIC.
+ */
