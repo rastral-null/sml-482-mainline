@@ -6,6 +6,24 @@ Mainline Linux port, Device Tree, and reverse-engineering notes for the SmartLab
 
 Warning! This project is using AI code. If you don't like it, don't use it, please
 
+## Repository layout
+
+This repository is an **overlay** for the SML-482 mainline bring-up — it holds the
+reverse-engineering notes, Device Tree sources, configs, and tooling, but *not* the
+kernel tree itself.
+
+| Path | Contents |
+| :-- | :-- |
+| `mainline-develop/` | DTS (`bcm7231.dtsi`, `sml-482.dts`), `sml482_defconfig`, the running `.config`, and the WIP patches (`patches/`) against vanilla |
+| `NEXUS-ANALYSIS.md` | Classification of the proprietary `nexus.ko` (Broadcom "Nexus API") into ~30 subsystems |
+| `tools/` | Bring-up / reverse-engineering scripts, grouped by purpose (`uart/`, `net/`, `dump/`, `rootfs/`, `vendor/`) |
+| `mainline/` | Board DTS + defconfig fragment notes (`board.dts`, `defconfig.fragment`, `mainline-brief.md`) |
+
+The actual kernel work lives in a **separate fork of `torvalds/linux`**:
+[`rastral-null/sml482-linux`](https://github.com/rastral-null/sml482-linux) (branch
+`sml-482`, based on the current `master`). Upstream-able patches are developed there as
+commits and submitted to the kernel mailing lists.
+
 ## Hardware Specifications
 
 | Component | Details |
@@ -257,7 +275,7 @@ Currently, the mainline kernel boots from USB and initializes a basic Gentoo sta
 
 - **Ready-to-use image:** Build a pre-configured, bootable system image for easy deployment.
 - **Reverse-Engineering (Stock Linux 3.10 & Broadcom Nexus API):** ~5% done. Nexus API revealed details about hardware blocks in this STB, such as hardware DRM, HDMI CEC, and a 3D accelerator (VideoCore IV — the same architecture as in the early Raspberry Pi, so 3D acceleration might work in the future).
-- **Upstreaming to Mainline:** After reverse-engineering the Nexus API, the ultimate goal is to submit patches adding full support for Broadcom BCM7230/7231 and the SML-482 board directly to the vanilla Linux kernel, so it boots out-of-the-box without out-of-tree patches.
+- **Upstreaming to Mainline:** After reverse-engineering the Nexus API, the ultimate goal is to submit patches adding full support for Broadcom BCM7230/7231 and the SML-482 board directly to the vanilla Linux kernel, so it boots out-of-the-box without out-of-tree patches. This work is tracked in the [`sml482-linux`](https://github.com/rastral-null/sml482-linux) fork (branch `sml-482`), based on the current `torvalds/linux` `master` (currently `7.4-rc`); the stable `7.3.x` tree is used for device bring-up/testing.
 
 The main problem is the Nexus API itself, not booting the mainline kernel. It has too many abstraction layers and spaghetti code.. 
 
