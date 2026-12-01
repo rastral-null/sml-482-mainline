@@ -1,6 +1,6 @@
 #!/bin/bash
-D=/var/home/vitaliy/sml-482-mainline/dumps
-S=/var/home/vitaliy/sml-482-mainline/hexdump-dump.py
+D=dumps
+S=hexdump-dump.py
 dump() { echo "[$(date +%T)] $1 -> $2 ($3)"; python3 "$S" "$1" "$D/$2" "$3" || echo "FAIL $2"; }
 dump /dev/mtd1 macadr.bin 65536
 dump /dev/mtd2 nvram.bin 65536

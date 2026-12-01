@@ -15,7 +15,7 @@ debian-*/
 gentoo-*/
 proot/
 dumps/
-vendor/
+/vendor/
 tftp/
 vmlinux*
 
@@ -30,3 +30,8 @@ genext2fs-1.5.0/
 proot
 initramfs/bin/
 initramfs/sbin/
+linux-mainline/
+
+# python bytecode
+__pycache__/
+*.pyc

@@ -4,7 +4,7 @@ then run recon commands and log the whole session."""
 import sys, time, serial
 
 PORT = "/dev/ttyUSB0"
-LOG = "/var/home/vitaliy/sml-482-mainline/coldboot-recon.log"
+LOG = "coldboot-recon.log"
 RECON = ["uname -a", "cat /proc/cpuinfo | head -25", "cat /proc/iomem",
          "cat /proc/mtd", "ls /sys/firmware/ 2>/dev/null; ls /proc/device-tree 2>/dev/null | head",
          "dmesg | tail -40"]

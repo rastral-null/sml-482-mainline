@@ -30,9 +30,9 @@ while len(collected) < need and time.time() - t0 < 240:
     except socket.timeout: break
 s.close()
 raw = bytes(collected)
-open('/var/home/vitaliy/sml-482-mainline/dumps/vendor-raw.txt','wb').write(raw)
+open('dumps/vendor-raw.txt','wb').write(raw)
 hexs = bytes(c for c in raw if c in b'0123456789abcdefABCDEF')[:need]
 if len(hexs) % 2: hexs = hexs[:-1]
-open('/var/home/vitaliy/sml-482-mainline/dumps/vendor-genet.bin','wb').write(binascii.unhexlify(hexs))
+open('dumps/vendor-genet.bin','wb').write(binascii.unhexlify(hexs))
 print('collected raw:', len(raw), 'hex chars:', len(hexs))
 print('sample:', hexs[:64])

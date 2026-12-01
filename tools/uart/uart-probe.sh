@@ -1,7 +1,7 @@
 #!/bin/bash
 # UART capture: SML-482 (BCM7230) console probe via picocom
 set -u
-cd /var/home/vitaliy/sml-482-mainline
+cd "$(dirname "$0")/../.."
 BAUD=115200
 LOG=uart-capture.log
 FIFO=uart.fifo

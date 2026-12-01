@@ -2,7 +2,7 @@
 """HTTP POST catcher: saves any uploaded file into ./dumps/"""
 import http.server, os, sys
 
-OUT = "/var/home/vitaliy/sml-482-mainline/dumps"
+OUT = "dumps"
 os.makedirs(OUT, exist_ok=True)
 
 class C(http.server.BaseHTTPRequestHandler):

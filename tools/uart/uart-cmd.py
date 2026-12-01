@@ -3,7 +3,7 @@
 import sys, time, serial
 
 PORT = "/dev/ttyUSB0"
-LOG = "/var/home/vitaliy/sml-482-mainline/uart-capture.log"
+LOG = "uart-capture.log"
 cmds = sys.argv[1:] or ["help"]
 wait = 8
 

@@ -3,8 +3,8 @@
 No root needed: tar --no-same-owner, /dev comes from devtmpfs on target."""
 import os, glob, subprocess, gzip, sys
 
-SRC = "/var/home/vitaliy/sml-482-mainline/debian-mipsel-buster"
-DST = "/var/home/vitaliy/sml-482-mainline/debian-rootfs"
+SRC = "debian-mipsel-buster"
+DST = "debian-rootfs"
 DEBS = sorted(glob.glob(SRC + "/var/cache/apt/archives/*.deb"))
 
 os.makedirs(DST, exist_ok=True)

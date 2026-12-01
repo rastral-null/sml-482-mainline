@@ -6,7 +6,7 @@ import sys, time, serial
 PORT = "/dev/ttyUSB0"
 BAUD = 115200
 DUR = int(sys.argv[1]) if len(sys.argv) > 1 else 45
-LOG = "/var/home/vitaliy/sml-482-mainline/uart-capture.log"
+LOG = "uart-capture.log"
 
 ser = serial.Serial(PORT, BAUD, timeout=0.5)
 print(f"[probe] opened {PORT} @ {BAUD}, listening {DUR}s, CR every 2.5s")

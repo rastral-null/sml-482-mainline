@@ -3,7 +3,7 @@
 Usage: sudo python3 tftp-server.py [serve_dir]"""
 import os, socket, struct, sys
 
-DIR = sys.argv[1] if len(sys.argv) > 1 else "/var/home/vitaliy/sml-482-mainline/tftp"
+DIR = sys.argv[1] if len(sys.argv) > 1 else "tftp"
 os.makedirs(DIR, exist_ok=True)
 
 def worker(data, addr):

@@ -3,7 +3,7 @@
 import os, sys, time, termios, select, fcntl
 
 PORT = "/dev/ttyUSB0"
-LOG = "/var/home/vitaliy/sml-482-mainline/shell-recon.log"
+LOG = "shell-recon.log"
 wait = float(sys.argv[1]) if len(sys.argv) > 1 else 8.0
 cmds = sys.argv[2:]
 
