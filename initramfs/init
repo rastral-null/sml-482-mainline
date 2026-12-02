@@ -2,18 +2,21 @@
 # SML-482 HD Base — first-boot verification initramfs
 BB=/bin/busybox
 
-# Diagnostic: write directly to the real serial console (ttyS2) AND /dev/console.
-echo "BANNER-TO-TTYS2" >/dev/ttyS2
-echo "BANNER-TO-CONSOLE" >/dev/console
+# Software flow control is disabled defensively: a stray XOFF on the console
+# line stops the tty layer from transmitting. (The "silent /init" hang was
+# actually the UART THRE bug now handled by no-thre-reassert in the DTS.)
+stty -ixon -ixoff -ixany < /dev/console 2>/dev/null
+
+# Mount the essentials FIRST (the working bring-up order).
+$BB mkdir -p /proc /sys /dev /tmp
+$BB mount -t proc proc /proc 2>/dev/null
+$BB mount -t sysfs sysfs /sys 2>/dev/null
+$BB mount -t devtmpfs devtmpfs /dev 2>/dev/null
+$BB --install -s 2>/dev/null
 
 echo "=================================================="
 echo " SML-482 HD Base - mainline Linux first boot"
 echo "=================================================="
-
-$BB mount -t proc proc /proc 2>&1
-$BB mount -t sysfs sysfs /sys 2>&1
-$BB mount -t devtmpfs devtmpfs /dev 2>&1
-$BB --install -s 2>/dev/null
 
 echo
 echo "[init] kernel: $(cat /proc/version 2>/dev/null)"
