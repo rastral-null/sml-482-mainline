@@ -1,0 +1,20 @@
+# SML-482 initramfs spec — includes /dev nodes
+dir /dev 0755 0 0
+nod /dev/console 0600 0 0 c 5 1
+nod /dev/null 0666 0 0 c 1 3
+nod /dev/ttyS0 0666 0 0 c 4 64
+nod /dev/ttyS1 0666 0 0 c 4 65
+nod /dev/ttyS2 0666 0 0 c 4 66
+dir /proc 0755 0 0
+dir /sys 0755 0 0
+dir /tmp 01777 0 0
+dir /etc 0755 0 0
+dir /bin 0755 0 0
+dir /sbin 0755 0 0
+dir /usr 0755 0 0
+dir /usr/bin 0755 0 0
+dir /usr/sbin 0755 0 0
+file /init /var/home/vitaliy/sml-482-mainline/initramfs/init 0755 0 0
+file /bin/busybox /var/home/vitaliy/sml-482-mainline/initramfs/bin/busybox 0755 0 0
+slink /bin/sh busybox 0777 0 0
+slink /sbin/init /bin/busybox 0777 0 0

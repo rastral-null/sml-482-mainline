@@ -1,55 +1,46 @@
 #!/bin/busybox sh
-# SML-482 mainline initramfs: NFS-root boot
-# GENET internal EPHY links only when eth0 is opened late (~10s+ after boot),
-# mirroring the proven rescue-boot sequence: sleep, then ifconfig.
+# SML-482 HD Base — first-boot verification initramfs
 BB=/bin/busybox
-$BB mkdir -p /proc /sys /dev /tmp /mnt2
-$BB mount -t proc proc /proc
-$BB mount -t sysfs sysfs /sys
-$BB mount -t devtmpfs devtmpfs /dev 2>/dev/null
-[ -e /dev/loop0 ] || $BB mknod /dev/loop0 b 7 0 2>/dev/null
-[ -e /dev/console ] || $BB mknod /dev/console c 5 1 2>/dev/null
-$BB --install -s
+
+# Diagnostic: write directly to the real serial console (ttyS2) AND /dev/console.
+echo "BANNER-TO-TTYS2" >/dev/ttyS2
+echo "BANNER-TO-CONSOLE" >/dev/console
 
 echo "=================================================="
-echo " SML-482 HD Base - mainline Linux 7.3.1 (NFS root)"
+echo " SML-482 HD Base - mainline Linux first boot"
 echo "=================================================="
 
-echo "[init] waiting 8s, then opening GENET (late open = PHY links)"
-sleep 8
-# if CFE used the network (TFTP boot), reset GENET via unbind/bind
-echo 10430000.ethernet > /sys/bus/platform/drivers/bcmgenet/unbind 2>/dev/null
-sleep 1
-echo 10430000.ethernet > /sys/bus/platform/drivers/bcmgenet/bind 2>/dev/null
-sleep 2
-ifconfig eth0 up
-echo "[init] eth0 opened, waiting for carrier ..."
-n=0
-while [ "$($BB cat /sys/class/net/eth0/carrier 2>/dev/null)" != "1" ] && [ $n -lt 60 ]; do
-    sleep 1; n=$((n+1))
-done
-echo "[init] carrier after ${n}s: $(cat /sys/class/net/eth0/carrier 2>/dev/null)"
-ifconfig eth0 192.168.0.66 netmask 255.255.255.0
-ifconfig eth0
+$BB mount -t proc proc /proc 2>&1
+$BB mount -t sysfs sysfs /sys 2>&1
+$BB mount -t devtmpfs devtmpfs /dev 2>&1
+$BB --install -s 2>/dev/null
 
-echo "[init] mounting NFS root 192.168.0.100:/srv/nfs/gentoo ..."
-if mount -t nfs -o nolock,vers=3,tcp,mountproto=tcp,retrans=5,retry=3 192.168.0.100:/srv/nfs/gentoo /mnt2; then
-    echo "[init] NFS root mounted, switch_root to Gentoo"
-    $BB mount -t devtmpfs devtmpfs /mnt2/dev 2>/dev/null
-    exec $BB switch_root /mnt2 /sbin/init
-fi
+echo
+echo "[init] kernel: $(cat /proc/version 2>/dev/null)"
+echo "[init] cmdline: $(cat /proc/cmdline 2>/dev/null)"
+echo "[init] memtotal: $($BB grep MemTotal /proc/meminfo 2>/dev/null)"
+echo "[init] cpus: $($BB grep -c ^processor /proc/cpuinfo 2>/dev/null)"
 
-echo "[init] NFS mount failed -> DIAGNOSTIC RESCUE"
-telnetd -l /bin/sh 2>/dev/null && echo "[init] telnetd on :23 (even without link)"
-echo "--- DIAG: mdio bus ---"
-ls /sys/bus/mdio_bus/devices/ 2>/dev/null
-for f in bmcr bmsr phy_id; do
-    for d in /sys/bus/mdio_bus/devices/*/; do
-        echo "$d$(basename $f): $(cat $d$f 2>/dev/null)"
-    done
-done
-echo "--- DIAG: genet stats/regs ---"
-ethtool eth0 2>/dev/null | head -20 || echo "(no ethtool)"
-devmem 0x10430d50 2>/dev/null || echo "(devmem unavailable)"
-echo "--- DIAG: end, shell below ---"
+echo
+echo "=== /proc/interrupts ==="
+cat /proc/interrupts 2>/dev/null
+
+echo
+echo "=== block devices ==="
+ls -la /sys/class/block 2>/dev/null
+
+echo
+echo "=== net devices ==="
+ls /sys/class/net 2>/dev/null
+
+echo
+echo "=== mdio / phy ==="
+ls /sys/bus/mdio_bus/devices 2>/dev/null
+
+echo
+echo "=== mtd / nand ==="
+ls /sys/class/mtd 2>/dev/null || echo "(no mtd)"
+
+echo
+echo "[init] dropping to shell"
 exec /bin/sh
